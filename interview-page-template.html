@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HireReady AI</title>
+  <style>
+    :root{--bg:#050816;--panel:rgba(12,18,38,.9);--panel2:rgba(18,26,50,.95);--line:rgba(255,255,255,.08);--text:#edf3ff;--muted:#9ab0d5;--accent:#7c5cff;--accent2:#22d3ee;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;--shadow:0 24px 80px rgba(0,0,0,.48)}
+    *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",Inter,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at top left,rgba(124,92,255,.22),transparent 28%),radial-gradient(circle at top right,rgba(34,211,238,.16),transparent 24%),linear-gradient(180deg,#040713 0%,var(--bg) 52%,#040713 100%)}
+    body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;opacity:.35}
+    .shell{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:28px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}.brand h1{margin:0;font-size:clamp(1.7rem,3vw,2.8rem);letter-spacing:-.03em}.brand p{margin:6px 0 0;color:var(--muted);max-width:76ch;line-height:1.5}
+    .chips{display:flex;flex-wrap:wrap;gap:10px}.chip{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);backdrop-filter:blur(12px)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.95fr);gap:18px}.panel{background:linear-gradient(180deg,var(--panel),rgba(9,13,28,.94));border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px);overflow:hidden}
+    .hero{padding:22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.avatarWrap{display:flex;gap:16px;align-items:center}.avatar{width:84px;height:84px;border-radius:22px;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.6),transparent 13%),linear-gradient(135deg,var(--accent),var(--accent2));position:relative;box-shadow:0 18px 50px rgba(124,92,255,.35)}
+    .avatar::before,.avatar::after{content:"";position:absolute;background:rgba(255,255,255,.9);border-radius:999px;box-shadow:0 0 14px rgba(255,255,255,.55)}.avatar::before{width:10px;height:10px;top:28px;left:24px}.avatar::after{width:10px;height:10px;top:28px;right:24px}.avatarFace{position:absolute;left:18px;right:18px;bottom:16px;height:12px;border-radius:999px;background:rgba(255,255,255,.88)}
+    .pulse{position:absolute;inset:-10px;border-radius:30px;border:1px solid rgba(255,255,255,.14);animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{0%{transform:scale(.97);opacity:.55}50%{transform:scale(1.06);opacity:.95}100%{transform:scale(.97);opacity:.55}}
+    .avatarText strong{display:block;font-size:1.08rem}.avatarText span{color:var(--muted)} .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(100%,680px)} .stat{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)} .stat .label{color:var(--muted);font-size:.84rem}.stat .value{margin-top:4px;font-weight:700}
+    .content{padding:22px;display:grid;gap:16px}.welcome,.questionCard,.feedback,.summaryCard,.meter,.log{border:1px solid var(--line);background:rgba(255,255,255,.03)} .welcome{border-left:4px solid var(--accent);padding:16px 18px;border-radius:16px;line-height:1.6}.questionCard{padding:18px;border-radius:20px;background:var(--panel2)} .questionMeta{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.badge{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;font-size:.88rem}.questionText{font-size:1.15rem;line-height:1.65;min-height:92px}.feedback{padding:18px;border-radius:20px;min-height:116px}.feedback h3{margin:0 0 10px;font-size:1rem}.feedback p{margin:0;color:#dbe7ff;line-height:1.7}
+    .answerBox{width:100%;min-height:190px;resize:vertical;border-radius:18px;border:1px solid var(--line);background:rgba(4,8,20,.78);color:var(--text);padding:16px;font:inherit;outline:none;line-height:1.65}.answerBox:focus{border-color:rgba(34,211,238,.5);box-shadow:0 0 0 3px rgba(34,211,238,.1)}
+    .voiceRow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}.voiceNote{color:var(--muted);font-size:.9rem;line-height:1.5}.micBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:120px}.micBtn.recording{background:linear-gradient(135deg,#ef4444,#f97316);box-shadow:0 0 0 3px rgba(239,68,68,.18)}
+    .buttonRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.buttonRow.three{grid-template-columns:repeat(3,minmax(0,1fr))}button{border:none;cursor:pointer;border-radius:14px;padding:13px 14px;color:var(--text);font-weight:700}.primary{background:linear-gradient(135deg,var(--accent),#4f8cff)}.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line)}.danger{background:linear-gradient(135deg,#f97316,#ef4444)}
+    .meterGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.meter{padding:14px;border-radius:16px}.meter label{display:block;color:var(--muted);font-size:.84rem;margin-bottom:8px}.progressBar{width:100%;height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}.progressBar span{display:block;height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s ease}
+    .sectionTitle{margin:0 0 12px;font-size:1rem}.summary{display:none;gap:12px;margin-top:18px}.summary.active{display:grid}.summaryCard{padding:16px;border-radius:18px}.summaryCard h4{margin:0 0 8px}.summaryCard p,.summaryCard li{color:#dbe7ff;line-height:1.65}.summaryCard ul{margin:0;padding-left:18px}.history{max-height:260px;overflow:auto;display:grid;gap:10px;padding-right:4px}.log{padding:12px 14px;border-radius:14px;color:#dbe7ff;line-height:1.6}.log.user{border-color:rgba(34,211,238,.3)}.log.ai{border-color:rgba(124,92,255,.3)}.footer{color:var(--muted);margin-top:16px;font-size:.92rem}
+    @media (max-width:1100px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}@media (max-width:720px){.shell{padding:16px}.hero,.content{padding:16px}.stats,.meterGrid,.buttonRow,.buttonRow.three{grid-template-columns:1fr}.questionText{font-size:1.03rem}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <h1 id="pageHeading">HireReady AI</h1>
+        <p id="pageSubtitle">A placement interview preparation portal with a recruiter-style AI interviewer.</p>
+      </div>
+      <div class="chips">
+        <div class="chip" id="timerChip">Timer 30:00</div>
+        <div class="chip" id="questionChip">Question 1/12</div>
+        <div class="chip" id="apiStatus">AI API: Standby</div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <div class="hero">
+          <div class="avatarWrap">
+            <div class="avatar" aria-hidden="true"><div class="pulse"></div><div class="avatarFace"></div></div>
+            <div class="avatarText"><strong id="interviewerName">AI Interviewer</strong><span id="statusText">Ready to begin</span></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="label">Domain</div><div class="value" id="domainName">Domain</div></div>
+            <div class="stat"><div class="label">Progress</div><div class="value" id="progressText">0%</div></div>
+            <div class="stat"><div class="label">Difficulty</div><div class="value" id="difficultyChip">Easy</div></div>
+            <div class="stat"><div class="label">Question</div><div class="value" id="questionCounter">Question 1/12</div></div>
+          </div>
+        </div>
+        <div class="content">
+          <div class="welcome" id="welcomeBox">Welcome to HireReady AI.</div>
+          <div class="questionCard">
+            <div class="questionMeta">
+              <div class="badge" id="categoryChip">Category</div>
+              <div class="badge" id="feedbackMeta">Waiting</div>
+            </div>
+            <div class="questionText" id="questionText">Click Start Interview to begin.</div>
+          </div>
+          <div class="feedback" id="feedbackBox">
+            <h3>AI Feedback</h3>
+            <p id="feedbackText">Your answer evaluation will appear here.</p>
+          </div>
+          <div class="progressBar"><span id="progressBarFill"></span></div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="content">
+          <div class="meterGrid">
+            <div class="meter"><label>Timer</label><strong id="timerText">30:00</strong></div>
+            <div class="meter"><label>Current Question</label><strong id="currentQuestionText">1 / 12</strong></div>
+            <div class="meter"><label>Correctness</label><strong id="correctPct">-</strong></div>
+            <div class="meter"><label>Feedback Status</label><strong id="feedbackStatus">Waiting</strong></div>
+          </div>
+
+          <textarea id="answerBox" class="answerBox" placeholder="Type your answer here or use the microphone."></textarea>
+          <div class="voiceRow">
+            <button class="ghost micBtn" id="micBtn" type="button">Start Mic</button>
+            <div class="voiceNote" id="voiceNote">Use your microphone to answer out loud. The AI will speak each question.</div>
+          </div>
+          <div class="buttonRow three">
+            <button class="primary" id="submitBtn">Submit Answer</button>
+            <button class="ghost" id="skipBtn">Skip Question</button>
+            <button class="ghost" id="nextBtn">Next Question</button>
+          </div>
+          <div class="buttonRow"><button class="danger" id="endBtn">End Interview</button><button class="ghost" id="restartBtn">Start Interview</button></div>
+
+          <div>
+            <div class="sectionTitle">Answer History</div>
+            <div class="history" id="history"></div>
+          </div>
+
+          <div class="feedback" id="feedbackDetailsBox">
+            <h3>Answer Breakdown</h3>
+            <p><strong>Technical feedback:</strong> <span id="technicalFeedback">-</span></p>
+            <p><strong>Improvement suggestions:</strong> <span id="improvementSuggestions">-</span></p>
+            <p><strong>Correct explanation:</strong> <span id="correctExplanation">-</span></p>
+          </div>
+
+          <div class="summary" id="finalReport">
+            <div class="summaryCard"><h4>Overall Score</h4><p id="finalScore">-</p></div>
+            <div class="summaryCard"><h4>Technical Score</h4><p id="technicalScore">-</p></div>
+            <div class="summaryCard"><h4>Communication Score</h4><p id="communicationScore">-</p></div>
+            <div class="summaryCard"><h4>Confidence Score</h4><p id="confidenceScore">-</p></div>
+            <div class="summaryCard"><h4>Performance Level</h4><p id="performanceLevel">-</p></div>
+            <div class="summaryCard"><h4>Strengths</h4><ul id="strengthsList"></ul></div>
+            <div class="summaryCard"><h4>Weaknesses</h4><ul id="weaknessesList"></ul></div>
+            <div class="summaryCard"><h4>Topics to Improve</h4><ul id="topicsList"></ul></div>
+            <div class="summaryCard"><h4>Recommended Resources</h4><ul id="resourcesList"></ul></div>
+            <div class="summaryCard"><h4>Interview Summary</h4><p id="interviewSummary">-</p></div>
+            <div class="summaryCard"><h4>Certificate Message</h4><p id="certificateMessage">-</p></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer">HireReady AI helps you practice placement interviews in a realistic recruiter-style format.</div>
+  </div>
+
+  <script src="interview-engine.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const domain = (params.get('domain') || 'java').toLowerCase();
+    InterviewEngine.init(domain);
+  </script>
+</body>
+</html>

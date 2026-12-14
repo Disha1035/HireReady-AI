@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Disha Sawant's portfolio showcasing web development skills, projects, experience, and contact details for recruiters.">
+    <title>Disha Sawant | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07111f;
+            --bg-soft: #0d1b2f;
+            --panel: rgba(12, 24, 43, 0.82);
+            --panel-strong: #10213b;
+            --text: #f4f7fb;
+            --muted: #b6c2d1;
+            --accent: #7dd3fc;
+            --accent-2: #f59e0b;
+            --border: rgba(148, 163, 184, 0.18);
+            --shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+            --radius: 22px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(125, 211, 252, 0.15), transparent 30%),
+                radial-gradient(circle at top right, rgba(245, 158, 11, 0.12), transparent 32%),
+                linear-gradient(180deg, #06101d 0%, #091422 40%, #07111f 100%);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 90%);
+            opacity: 0.35;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: 12px;
+            background: var(--accent);
+            color: #04111d;
+            padding: 12px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            left: 16px;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(18px);
+            background: rgba(7, 17, 31, 0.72);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 78px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--accent), #c4b5fd);
+            color: #06101d;
+            box-shadow: 0 12px 30px rgba(125, 211, 252, 0.25);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-weight: 600;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            transform: translateY(-1px);
+        }
+
+        .nav-cta {
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), #9ca3ff);
+            color: #04111d;
+            font-weight: 800;
+            box-shadow: 0 12px 30px rgba(125, 211, 252, 0.18);
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            padding: 84px 0;
+        }
+
+        .hero {
+            min-height: calc(100vh - 78px);
+            display: grid;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            background: rgba(16, 33, 59, 0.65);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            box-shadow: 0 0 0 6px rgba(125, 211, 252, 0.08);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6vw, 5.2rem);
+            line-height: 0.98;
+            letter-spacing: -0.04em;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 .accent {
+            color: var(--accent);
+        }
+
+        .hero-copy {
+            max-width: 640px;
+            color: var(--muted);
+            font-size: 1.08rem;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .typed-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: baseline;
+            font-size: clamp(1.1rem, 2vw, 1.55rem);
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+
+        #element {
+            color: var(--accent-2);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 20px;
+            border-radius: 16px;
+            border: 1px solid transparent;
+            font-weight: 800;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #9ca3ff);
+            color: #04111d;
+        }
+
+        .btn-secondary {
+            background: rgba(16, 33, 59, 0.85);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .stat-card {
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(16, 33, 59, 0.72);
+            border: 1px solid var(--border);
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+
+        .stat-card span {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: grid;
+            place-items: center;
+        }
+
+        .profile-card {
+            width: min(100%, 470px);
+            padding: 22px;
+            border-radius: 28px;
+            background: linear-gradient(180deg, rgba(18, 34, 60, 0.9), rgba(10, 21, 37, 0.95));
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: "";
+            position: absolute;
+            inset: auto -60px -80px auto;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(125, 211, 252, 0.35), transparent 70%);
+        }
+
+        .profile-card img {
+            width: 100%;
+            border-radius: 22px;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            background: #0b1527;
+        }
+
+        .floating-badge {
+            position: absolute;
+            right: 12px;
+            bottom: 14px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: rgba(7, 17, 31, 0.82);
+            border: 1px solid rgba(125, 211, 252, 0.18);
+            backdrop-filter: blur(10px);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .section-head {
+            max-width: 680px;
+            margin-bottom: 28px;
+        }
+
+        .section-eyebrow {
+            color: var(--accent);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.82rem;
+            margin-bottom: 10px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.8rem, 3vw, 3rem);
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .card-grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .about-grid,
+        .project-grid,
+        .contact-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .info-card,
+        .project-card,
+        .contact-card,
+        .skill-card,
+        .timeline-item {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .info-card {
+            padding: 24px;
+        }
+
+        .info-card p,
+        .project-card p,
+        .contact-card p,
+        .skill-card p,
+        .timeline-item p {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .info-highlights {
+            display: grid;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .highlight {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(16, 33, 59, 0.72);
+        }
+
+        .highlight strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .pill {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(16, 33, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            color: var(--text);
+            font-size: 0.93rem;
+            font-weight: 600;
+        }
+
+        .skills-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .skill-card {
+            padding: 22px;
+            min-height: 170px;
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(125, 211, 252, 0.22), rgba(245, 158, 11, 0.16));
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            margin-bottom: 16px;
+            font-size: 1.25rem;
+        }
+
+        .skill-card h3,
+        .project-card h3,
+        .contact-card h3,
+        .timeline-item h3 {
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        .project-grid {
+            align-items: stretch;
+        }
+
+        .project-card {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            display: inline-flex;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(16, 33, 59, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .project-card .actions,
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 16px;
+        }
+
+        .timeline-item {
+            padding: 22px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .timeline-item .meta {
+            color: var(--accent-2);
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .contact-card {
+            padding: 24px;
+        }
+
+        .contact-card strong {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .contact-links {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .social-grid {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(16, 33, 59, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .contact-link span {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .site-footer {
+            padding: 36px 0 48px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .recruiter-panel {
+            padding: 26px;
+        }
+
+        .recruiter-panel .quote {
+            font-size: 1.08rem;
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .recruiter-panel .signature {
+            margin-top: 14px;
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 960px) {
+            .hero-grid,
+            .about-grid,
+            .project-grid,
+            .contact-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 14px 0;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 42px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            section {
+                padding: 64px 0;
+            }
+
+            .container {
+                width: min(100% - 20px, 1120px);
+            }
+
+            .nav-cta,
+            .btn {
+                width: 100%;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-link {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .recruiter-card{
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px;
+    line-height: 1.8;
+}
+
+.recruiter-card p{
+    font-size: 20px;
+}
+
+.recruiter-card ul{
+    margin-top: 20px;
+    padding-left: 25px;
+}
+
+.recruiter-card li{
+    margin-bottom: 12px;
+}
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="#home" aria-label="Disha Sawant portfolio home">
+                <span class="brand-mark">DS</span>
+                <span>Disha Sawant</span>
+            </a>
+
+            <nav aria-label="Primary navigation">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#recruiter">Recruiter</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a class="nav-cta" href="#contact">Hire Me</a>
+        </div>
+    </header>
+
+    <main id="content">
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-copy-block reveal">
+                    
+                    <h1>Hello  I&rsquo;m <span class="accent">Disha Fakira Sawant</span>.</h1>
+                    <p class="hero-copy">I am a Web Developer and Java Developer who builds responsive, professional web experiences with clean code, clear communication, and a strong focus on placement-ready problem solving.</p>
+                    <div class="typed-line">
+                        I work as a <span id="element"></span>
+                    </div>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#projects">View Projects</a>
+                        <a class="btn btn-secondary" href="#" id="downloadResume">Download Resume</a>
+                        <a class="btn btn-secondary" href="#contact">Contact Me</a>
+                    </div>
+                    <div class="hero-stats">
+                        <article class="stat-card">
+                            <strong>3+</strong>
+                            <span>core technologies used across projects</span>
+                        </article>
+                        <article class="stat-card">
+                            <strong>Responsive</strong>
+                            <span>mobile-first layouts that work on any screen</span>
+                        </article>
+                        <article class="stat-card">
+                            <strong>Recruiter-ready</strong>
+                            <span>clear sections for skills, projects, and contact</span>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="profile-card">
+                        <img src="image1.png" alt="Disha Sawant portrait for portfolio hero section">
+                        <div class="floating-badge">Open to opportunities in web development</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <div class="section-head reveal">
+                    
+                    </div>
+
+                <div class="card-grid about-grid">
+                    <article class="info-card reveal">
+                        <h3>About Me</h3>
+                        <p>I am a dedicated and enthusiastic technology learner with a strong interest in building practical. My career goal is to join a growth-focused organization where I can contribute as a developer, learn from experienced teams, and keep improving my technical and communication skills.</p>
+                        <div class="info-highlights">
+                            <div class="highlight">
+                                <div>01</div>
+                                <div>
+                                    <strong>Problem solving</strong>
+                                    <span>Turn ideas into usable interfaces and working features.</span>
+                                </div>
+                            </div>
+                            <div class="highlight">
+                                <div>02</div>
+                                <div>
+                                    <strong>Communication</strong>
+                                    <span>Keep project goals, scope, and outcomes easy to understand.</span>
+                                </div>
+                            </div>
+                            <div class="highlight">
+                                <div>03</div>
+                                <div>
+                                    <strong>Quality focus</strong>
+                                    <span>Build with consistency, responsiveness, and user experience in mind.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="info-card reveal">
+                        <h3>Career Focus</h3>
+                        <p>I want to work in an environment where I can contribute to real projects, write maintainable code, communicate effectively with teams, and learn modern tools that help solve business problems faster.</p>
+                        <div class="pill-list">
+                            <span class="pill">Web Development</span>
+                            <span class="pill">Java Full Stack</span>
+                            <span class="pill">Responsive Design</span>
+                           
+                            <span class="pill">Teamwork</span>
+                            <span class="pill">Problem Solving</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="recruiter">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="section-eyebrow">Recruiter</div>
+                    <h2>Open to Placement Opportunities.</h2>
+                    
+                </div>
+
+                <article class="info-card recruiter-panel reveal">
+                    <p class="quote">Dear Recruiter,
+
+Thank you for visiting my portfolio.
+
+I am a passionate Computer Engineering student with a strong interest in Java, Web Development, Artificial Intelligence, and problem solving. I enjoy building real-world projects and continuously improving my technical and communication skills.
+
+I am actively seeking internship and placement opportunities where I can contribute, learn from experienced professionals, and grow as a software developer.
+
+<h4>What I can bring to your organization:</h4>
+
+<ul>
+  <li>✓ Strong foundation in Java, HTML, CSS, JavaScript, and SQL</li>
+
+  <li>✓ Ability to build real-world projects</li>
+
+  <li>✓ Quick learner with an adaptable mindset</li>
+
+  <li>✓ Passion for continuous learning</li>
+</ul>
+
+<p>Thank you for your time and consideration.</p>
+
+                    <p class="signature">Disha Fakira Sawant</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="section-eyebrow">Skills</div>
+                    <h2>Technologies I Work With.</h2>
+                </div>
+
+                <div class="card-grid skills-grid">
+                    <article class="skill-card reveal">
+                        <div class="skill-icon">H</div>
+                        <h3>HTML</h3>
+                        <p>Well-structured web pages built using semantic HTML.Focused on clean layouts, accessibility, and easy navigation.
+Designed for a professional and user-friendly experience.</p>
+                    </article>
+                    <article class="skill-card reveal">
+                        <div class="skill-icon">C</div>
+                        <h3>CSS</h3>
+                        <p>Creates attractive and responsive website designs.Uses modern styling techniques for better user experience.
+Focused on clean, and organized layouts.</p>
+                    </article>
+                    <article class="skill-card reveal">
+                        <div class="skill-icon">J</div>
+                        <h3>JavaScript</h3>
+                        <p>Builds interactive and dynamic web applications.Uses JavaScript to improve user experience and website functionality.
+Creates responsive features with clean and efficient code.</p>
+                    </article>
+                    <article class="skill-card reveal">
+                        <div class="skill-icon">Jv</div>
+                        <h3>Java</h3>
+                        <p>Strong understanding of Core Java concepts.Good knowledge of OOP principles and problem solving.
+Able to build simple and efficient Java programs.</p>
+                    </article>
+                    <article class="skill-card reveal">
+                        <div class="skill-icon">SQ</div>
+                        <h3>SQL</h3>
+                        <p>Strong understanding of SQL fundamentals.Able to create and manage databases efficiently.
+Uses queries to store, retrieve, and organize data.</p>
+                    </article>
+                    <article class="skill-card reveal">
+                        <div class="skill-icon">G</div>
+                        <h3>C++</h3>
+                        <p>Strong foundation in C++ programming concepts.Good understanding of logic building and problem solving.
+Able to write efficient and structured programs.</p>
+                    </article>
+                    <article class="skill-card reveal">
+                        <div class="skill-icon">PS</div>
+                        <h3>Problem Solving</h3>
+                        <p>Breaking down tasks into practical steps and building solutions that are easy to maintain and explain.</p>
+                    </article>
+                    <article class="skill-card reveal">
+                        <div class="skill-icon">CS</div>
+                        <h3>Communication Skills</h3>
+                        <p>Strong verbal and written communication skills.Able to express ideas clearly and work effectively in teams.
+Focused on professional and confident communication.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="section-eyebrow">Projects</div>
+                    <h2>Real-World Projects I've Built ✅.</h2>
+                   </div>
+
+                <div class="card-grid project-grid">
+                    <article class="project-card reveal">
+                        <div class="project-meta">
+                            <span class="tag">Main Project</span>
+                            <span class="tag">AI</span>
+                            <span class="tag">Interview Prep</span>
+                        </div>
+                        <h3>HireReady</h3>
+                        <p>Developed an AI-powered placement preparation platform that includes a login system, company selection, and multiple learning activities such as Aptitude, Communication Skills, Technical Interviews, Mock Interviews, and HR Interviews. The platform helps students prepare for placements through an interactive and personalized interview experience.</p>
+                        <p><strong>Technologies used:</strong> HTML, CSS, JavaScript, Java, SQL.</p>
+                        <p><strong>Outcome:</strong> Improved placement readiness by providing an all-in-one AI-based interview preparation platform.</p>
+                        
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-meta">
+                            <span class="tag">Portfolio</span>
+                            <span class="tag">Responsive</span>
+                            
+                        </div>
+                        <h3>Portfolio Website</h3>
+                        <p>A modern recruiter-friendly portfolio that presents skills, projects, experience, and contact details in one place for easy review.</p>
+                        <p><strong>Technologies used:</strong> HTML, CSS, JavaScript.</p>
+                        <p><strong>Outcome:</strong> Created a professional portfolio website to showcase my skills, projects, and achievements in a clear and organized manner.</p>
+                        <div class="actions">
+                            
+                            <a class="btn btn-secondary" href="#experience">See Experience</a>
+                        </div>
+                    </article>
+
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="section-eyebrow">Experience &amp; Education</div>
+                    <h2>Education, Experience, and Growth</h2>
+                    
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline-item reveal">
+                        <div class="meta">2025</div>
+                        <h3>Experience: Web Development Projects</h3>
+                        <p>Built portfolio and web development projects using modern technologies. Focused on creating responsive and professional websites.</p>
+                    </article>
+                    <article class="timeline-item reveal">
+                        <div class="meta">Education</div>
+                        <h3>🎓 Bachelor of Engineering in Computer Engineering</h3>
+                        <p>Education
+
+
+Sharad Institute of Technology, College of Engineering | 2024 – 2027.
+
+<p>Building a strong foundation in programming, web development, databases, and problem-solving skills.</p>
+                    </article>
+                    <article class="timeline-item reveal">
+                        <div class="meta">Learning Track</div>
+                        <h3>Java Full Stack Development</h3>
+                        <p>Learning full-stack development, SQL, and practical development workflows to build real-world projects.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div class="section-eyebrow">Contact</div>
+                    <h2>Let's Connect.</h2>
+                </div>
+
+                
+
+                    <article class="contact-card reveal">
+                        <h3>Quick contact links</h3>
+                        <div class="social-grid">
+                            <a class="contact-link" href="dishasawant0806@gmail.com">
+                                <div>
+                                    <strong>Email</strong>
+                                    <span>dishasawant0806@gmail.com</span>
+                                </div>
+                                <span>Open</span>
+                            </a>
+                            <a class="contact-link" href="https://www.linkedin.com/in/disha-sawant-a63519385?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noreferrer">
+                                <div>
+                                    <strong>LinkedIn</strong>
+                                    <span>linkedin.com/in/dishasawant</span>
+                                </div>
+                                <span>Visit</span>
+                            </a>
+                            <a class="contact-link" href="https://github.com" target="_blank" rel="noreferrer">
+                                <div>
+                                    <strong>GitHub</strong>
+                                    <span>github.com/dishasawant</span>
+                                </div>
+                                <span>View</span>
+                            </a>
+                            <a class="contact-link" href="tel:+910000000000">
+                                <div>
+                                    <strong>Phone Number</strong>
+                                    <span>+91 95033 30402</span>
+                                </div>
+                                <span>Call</span>
+                            </a>
+                            <a class="contact-link" href="#projects">
+                                <div>
+                                    <strong>Projects</strong>
+                                    <span>Review selected work</span>
+                                </div>
+                                <span>View</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+    <script>
+        const element = document.querySelector('#element');
+        const downloadResume = document.querySelector('#downloadResume');
+
+        if (window.Typed && element) {
+            new Typed('#element', {
+                strings: ['Web Developer', 'Java Full Stack Developer', 'Problem Solver'],
+                typeSpeed: 65,
+                backSpeed: 40,
+                backDelay: 1300,
+                loop: true
+            });
+        } else if (element) {
+            element.textContent = 'Web Developer';
+        }
+
+        if (downloadResume) {
+            downloadResume.addEventListener('click', (event) => {
+                event.preventDefault();
+
+                const resumeText = `Disha Fakira Sawant\n\nWeb Developer | Java Full Stack Developer\n\nSummary\nMotivated and recruiter-focused developer with strengths in HTML, CSS, JavaScript, Java, SQL, Git, problem solving, and communication.\n\nProjects\n- AI Mock Interview Platform\n- Portfolio Website\n- Java Full Stack Project\n\nContact\nEmail: disha@example.com\nLinkedIn: linkedin.com/in/dishasawant\nGitHub: github.com/dishasawant\nPhone: +91 00000 00000\n`;
+                const blob = new Blob([resumeText], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Disha_Fakira_Sawant_Resume.txt';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        const revealItems = document.querySelectorAll('.reveal');
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15
+            });
+
+            revealItems.forEach((item) => observer.observe(item));
+        } else {
+            revealItems.forEach((item) => item.classList.add('in-view'));
+        }
+    </script>
+</body>
+
+</html>
